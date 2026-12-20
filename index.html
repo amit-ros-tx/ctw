@@ -66,4 +66,316 @@
     .card-surface {
       background-color: var(--surface-card);
       border: 1.5px solid rgba(184, 138, 40, 0.36);
-      box-shadow: 0 12px 32px -12px rgba(42, 36, 30, 0.12
+      box-shadow: 0 12px 32px -12px rgba(42, 36, 30, 0.12);
+    }
+
+    .gold-rule {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #B88A28 20%, #E3C777 50%, #B88A28 80%, transparent);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#B88A28]/25 selection:text-[#2A241E]">
+  <!-- Toast Feedback -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#B88A28] bg-[#1D4A34] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#FFFDF7] opacity-0 shadow-xl transition-all duration-300"
+  >
+    Copied to clipboard
+  </div>
+
+  <main class="mx-auto max-w-2xl px-4 py-7 sm:px-6 sm:py-11">
+    <!-- Flyer-Inspired Header -->
+    <header class="card-surface relative overflow-hidden rounded-3xl px-6 py-8 text-center sm:px-10 sm:py-10">
+      <!-- Subtle Evergreen & Gold Corner Flourishes -->
+      <svg class="pointer-events-none absolute top-0 left-0 h-20 w-20 text-[#1D4A34]/20" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M0 0 H95 C52 8 20 40 0 95 Z" />
+        <circle cx="24" cy="24" r="7" fill="#9B2323" fill-opacity="0.35" />
+      </svg>
+      <svg class="pointer-events-none absolute top-0 right-0 h-20 w-20 -scale-x-100 text-[#1D4A34]/20" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M0 0 H95 C52 8 20 40 0 95 Z" />
+        <circle cx="24" cy="24" r="7" fill="#9B2323" fill-opacity="0.35" />
+      </svg>
+
+      <!-- Church Brand & Transparent Logo -->
+      <div class="relative flex flex-col items-center">
+        <img
+          src="./ctw-logo-small.png"
+          alt="Church of the Way - Logo"
+          class="mb-2 h-14 w-auto object-contain drop-shadow-[0_2px_6px_rgba(42,36,30,0.18)] sm:h-16"
+        />
+        <p class="font-editorial text-2xl font-bold tracking-wide text-[#2A241E] sm:text-3xl">
+          CHURCH OF THE WAY
+        </p>
+        <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C5146]">
+          SEEK the lost, STRENGTHEN the weak and SEND the strong
+        </p>
+      </div>
+
+      <!-- Title -->
+      <h1 class="font-script-gold mt-4 text-5xl leading-none sm:text-6xl">
+        Christmas Celebration
+      </h1>
+      <p class="mt-2 text-xs font-bold uppercase tracking-[0.26em] text-[#9B2323]">
+        Order of Service
+      </p>
+
+      <!-- Gold Double Divider & Event Details -->
+      <div class="gold-rule mx-auto mt-5 max-w-md"></div>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2A241E] sm:text-sm">
+        <span>Sunday</span>
+        <span class="text-[#B88A28]" aria-hidden="true">•</span>
+        <span>December 20, 2026</span>
+        <span class="text-[#B88A28]" aria-hidden="true">||</span>
+        <span class="text-[#9B2323]">4:30 PM</span>
+      </div>
+      <div class="gold-rule mx-auto mt-3 max-w-md"></div>
+
+      <p class="mt-4 text-xs font-semibold tracking-wider text-[#2A241E]/85 sm:text-sm">
+        1805 Random Rd, Carrollton, TX – 75006
+      </p>
+
+      <!-- Scripture Callout -->
+      <blockquote class="mx-auto mt-5 max-w-lg rounded-2xl border border-[#B88A28]/45 bg-[#F6F0E2]/80 px-5 py-3.5 text-center">
+        <p class="font-editorial text-lg font-semibold italic leading-snug text-[#2A241E] sm:text-xl">
+          “Sing to the Lord, for he has done wonderful things. Make known his praise around the world.”
+        </p>
+        <footer class="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#1D4A34]">
+          Isaiah 12:5 (NLT)
+        </footer>
+      </blockquote>
+    </header>
+
+    <!-- Order of Service Schedule -->
+    <section aria-labelledby="program-title" class="card-surface mt-6 rounded-3xl p-5 sm:p-8">
+      <div class="flex items-end justify-between border-b border-[#B88A28]/35 pb-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9B2323]">Program</p>
+          <h2 id="program-title" class="font-editorial mt-0.5 text-2xl font-bold text-[#1D4A34] sm:text-3xl">
+            Order of Service
+          </h2>
+        </div>
+        <span class="rounded-full border border-[#B88A28]/45 bg-[#F6F0E2] px-3 py-1 text-xs font-semibold text-[#2A241E]">
+          17 Items
+        </span>
+      </div>
+
+      <ol id="program-list" class="mt-4 divide-y divide-[#B88A28]/20"></ol>
+    </section>
+
+    <!-- Worship Through Giving (Zelle) -->
+    <section aria-labelledby="giving-title" class="card-surface mt-6 rounded-3xl p-5 sm:p-8">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9B2323]">
+            Worship Through Giving
+          </p>
+          <h2 id="giving-title" class="font-editorial text-2xl font-bold text-[#1D4A34] sm:text-3xl">
+            Give via Zelle
+          </h2>
+          <p class="text-sm font-semibold text-[#2A241E]">
+            CHURCH OF THE WAY - HUB
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <span class="rounded-lg border border-[#B88A28]/50 bg-[#F6F0E2] px-3.5 py-2 text-xs font-bold tracking-wide text-[#1D4A34]">
+              give@ctwdfw.org
+            </span>
+            <button
+              type="button"
+              id="copy-email-btn"
+              class="min-h-[38px] rounded-lg border border-[#1D4A34] bg-[#1D4A34] px-4 py-2 text-xs font-semibold tracking-wide text-[#FFFDF7] transition hover:bg-[#153626] active:scale-[0.99]"
+            >
+              Copy Email
+            </button>
+          </div>
+          <p class="pt-1 text-xs text-[#5C5146]">
+            Tap or scan the QR code to open Zelle directly.
+          </p>
+        </div>
+
+        <a
+          href="https://enroll.zellepay.com/qr-codes?data=eyJhY3Rpb24iOiJwYXltZW50IiwibmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwicXJDb2RlTmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwidG9rZW4iOiJnaXZlQGN0d2Rmdy5vcmcifQ%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Zelle payment link for Church of the Way - Hub"
+          class="group block w-full shrink-0 sm:w-64"
+        >
+          <div class="rounded-2xl border-2 border-[#B88A28]/60 bg-[#F6F0E2] p-3 text-center transition group-hover:border-[#9B2323]">
+            <img
+              src="./CTW-Zelle-Hub-Small.jpg"
+              alt="Zelle QR code for Church of the Way - Hub"
+              class="mx-auto h-auto w-full rounded-xl bg-white p-2"
+            />
+            <span class="mt-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D4A34]">
+              Scan for Giving
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Venue, Parking, Pastor Contact & Share Footer -->
+    <footer class="card-surface mt-6 rounded-3xl px-6 py-7 text-center sm:px-8">
+      <p class="font-editorial text-lg font-semibold italic text-[#1D4A34] sm:text-xl">
+        Come join us for an evening of Christmas carols, dance, skits and scripture, followed by dinner.
+      </p>
+
+      <div class="mt-4 space-y-1 text-xs text-[#2A241E]/85 sm:text-sm">
+        <p><span class="font-semibold text-[#1D4A34]">Additional parking:</span> 1410 Westway Circle, Carrollton, TX 75006</p>
+        <p><span class="font-semibold text-[#1D4A34]">Pastor Nitin Christopher:</span> +1 (214) 449-2454</p>
+      </div>
+
+      <div class="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href="https://ctwdfw.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[42px] w-full items-center justify-center rounded-xl border border-[#1D4A34] bg-[#F6F0E2] px-5 py-2 text-xs font-bold tracking-wider text-[#1D4A34] transition hover:bg-[#EAE0CA] sm:w-auto"
+        >
+          www.ctwdfw.org
+        </a>
+        <button
+          type="button"
+          id="share-btn"
+          class="inline-flex min-h-[42px] w-full items-center justify-center rounded-xl bg-[#9B2323] px-5 py-2 text-xs font-bold tracking-wider text-[#FFFDF7] transition hover:bg-[#7E1B1B] active:scale-[0.99] sm:w-auto"
+        >
+          Share Bulletin
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const SERVICE_ITEMS = [
+      { title: "Introduction", category: "Welcome" },
+      { title: "Welcome Message & Prayer", category: "Prayer" },
+      { title: "Hindi Song - Masiha aaya hai", category: "Worship" },
+      { title: "Kannada Song - Dootha ganagala", category: "Worship" },
+      { title: "Christmas Musical - MAKE ROOM", category: "Musical" },
+      { title: "Bethalayil piranthavarai (DANCE)", category: "Dance" },
+      { title: "Christmas Message", category: "Word" },
+      { title: "Communion (Colony team English Song - God Rest Ye Merry Gentlemen)", category: "Communion" },
+      { title: "Tamil/Telugu Song - Enthan Yesuvae", category: "Worship" },
+      { title: "Tamil Song - Christmas Entral Konndaattamae", category: "Worship" },
+      { title: "Yeshu Masih Ki Jai (DANCE)", category: "Dance" },
+      { title: "Special Song(s)", category: "Music" },
+      { title: "Sadaa Raja (DANCE)", category: "Dance" },
+      { title: "Vote of Thanks", category: "Gratitude" },
+      { title: "(Candlelight Song) Silent Night", category: "Candlelight" },
+      { title: "Closing Prayer", category: "Prayer" },
+      { title: "Benediction", category: "Blessing" }
+    ];
+
+    function renderServiceItems() {
+      const container = document.getElementById("program-list");
+      if (!container) return;
+
+      const fragment = document.createDocumentFragment();
+
+      SERVICE_ITEMS.forEach((item, index) => {
+        const row = document.createElement("li");
+        row.className = "flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4";
+
+        const left = document.createElement("div");
+        left.className = "flex items-baseline gap-3.5";
+
+        const num = document.createElement("span");
+        num.className = "font-editorial w-6 shrink-0 text-lg font-bold text-[#9B2323]";
+        num.textContent = String(index + 1).padStart(2, "0");
+
+        const title = document.createElement("span");
+        title.className = "text-sm font-medium leading-snug text-[#2A241E] sm:text-[15px]";
+        title.textContent = item.title;
+
+        left.appendChild(num);
+        left.appendChild(title);
+
+        const pill = document.createElement("span");
+        pill.className = "w-fit shrink-0 rounded-full border border-[#1D4A34]/25 bg-[#1D4A34]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#1D4A34]";
+        pill.textContent = item.category;
+
+        row.appendChild(left);
+        row.appendChild(pill);
+        fragment.appendChild(row);
+      });
+
+      container.replaceChildren(fragment);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2200);
+    }
+
+    async function copyToClipboard(text, message) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(message);
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        const input = document.createElement("textarea");
+        input.value = text;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+        showToast(message);
+      } catch (_) {
+        showToast("Unable to copy");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderServiceItems();
+
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", () => {
+          copyToClipboard("give@ctwdfw.org", "Copied give@ctwdfw.org");
+        });
+      }
+
+      const shareBtn = document.getElementById("share-btn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const shareUrl = window.location.href && window.location.href.startsWith("http")
+            ? window.location.href
+            : "https://ctwdfw.org";
+          const sharePayload = {
+            title: "Church of the Way – Christmas Celebrations",
+            text: "Order of Service • Sunday, December 20, 2026 at 4:30 PM",
+            url: shareUrl
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(sharePayload);
+              return;
+            } catch (_) {}
+          }
+
+          copyToClipboard(shareUrl, "Bulletin link copied");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
