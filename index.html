@@ -6,15 +6,19 @@
   <title>Church of the Way – Christmas Celebrations</title>
 
   <!-- Open Graph / WhatsApp Link Preview Meta Tags -->
+  <!-- Replace YOUR_HOSTED_URL with your live site URL (e.g. https://ctwdfw.org/christmas/) -->
   <meta property="og:site_name" content="Church of the Way" />
   <meta property="og:title" content="Church of the Way – Christmas Celebrations" />
   <meta property="og:description" content="Order of Service • Sunday, December 20, 2026 at 4:30 PM" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ctwdfw.org/christmas/" />
+  <meta property="og:image" content="https://ctwdfw.org/christmas/CTW-Zelle-Hub-Small.jpg" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Church of the Way – Christmas Celebrations" />
   <meta name="twitter:description" content="Order of Service • Sunday, December 20, 2026 at 4:30 PM" />
+  <meta name="twitter:image" content="https://ctwdfw.org/christmas/CTW-Zelle-Hub-Small.jpg" />
 
   <!-- Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (geometric sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,15 +90,15 @@
         <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F7F4EE]/85">Church of the Way</span>
       </div>
 
-     <div>
+      <!-- Adaptive logo backing so transparent dark-ink PNGs stay legible -->
+      <div class="mx-auto mt-5 w-fit rounded-2xl border hairline-gold bg-[#F7F4EE]/95 px-5 py-3 shadow-sm">
         <img
           src="./ctw-logo-small.png"
           alt="Church of the Way - Logo"
-          class="mx-auto h-auto text-center rounded-xl p-2"
+          class="mx-auto h-14 w-auto object-contain sm:h-16"
         />
       </div>
 
-      
       <h1 class="font-editorial mt-5 text-4xl font-semibold tracking-tight text-[#F7F4EE] sm:text-5xl">
         Christmas Celebrations
       </h1>
@@ -149,17 +153,26 @@
               Copy Email
             </button>
           </div>
+          <p class="pt-1 text-xs text-[#F7F4EE]/60">
+            Tap the QR card to open Zelle directly.
+          </p>
         </div>
 
-        <a src="https://enroll.zellepay.com/qr-codes?data=eyJhY3Rpb24iOiJwYXltZW50IiwibmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwicXJDb2RlTmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwidG9rZW4iOiJnaXZlQGN0d2Rmdy5vcmcifQ%3D%3D">
-        <!-- Clean QR Display Card -->
-       <div class="w-full shrink-0 rounded-2xl border hairline-gold bg-[#0B1118]/90 p-4 text-center sm:w-52">
-        <img
-          src="./CTW-Zelle-Hub-Small.jpg"
-          alt="Zelle QR code for Church of the Way - Hub"
-          class="mx-auto h-auto text-center rounded-xl p-2"
-        />
-      </div>
+        <!-- Clickable QR Display Card (slightly enlarged: sm:w-64) -->
+        <a
+          href="https://enroll.zellepay.com/qr-codes?data=eyJhY3Rpb24iOiJwYXltZW50IiwibmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwicXJDb2RlTmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwidG9rZW4iOiJnaXZlQGN0d2Rmdy5vcmcifQ%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Zelle payment link for Church of the Way - Hub"
+          class="group block w-full shrink-0 sm:w-64"
+        >
+          <div class="rounded-2xl border hairline-gold bg-[#0B1118]/90 p-3.5 text-center transition group-hover:border-[#D9B36C]/65">
+            <img
+              src="./CTW-Zelle-Hub-Small.jpg"
+              alt="Zelle QR code for Church of the Way - Hub"
+              class="mx-auto h-auto w-full rounded-xl bg-white p-2"
+            />
+          </div>
         </a>
       </div>
     </section>
