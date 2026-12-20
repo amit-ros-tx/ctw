@@ -6,7 +6,6 @@
   <title>Church of the Way – Christmas Celebrations</title>
 
   <!-- Open Graph / WhatsApp Link Preview Meta Tags -->
-  <!-- Replace YOUR_HOSTED_URL with your live site URL (e.g. https://ctwdfw.org/christmas/) -->
   <meta property="og:site_name" content="Church of the Way" />
   <meta property="og:title" content="Church of the Way – Christmas Celebrations" />
   <meta property="og:description" content="Order of Service • Sunday, December 20, 2026 at 4:30 PM" />
@@ -20,7 +19,7 @@
   <meta name="twitter:description" content="Order of Service • Sunday, December 20, 2026 at 4:30 PM" />
   <meta name="twitter:image" content="https://ctwdfw.org/christmas/CTW-Zelle-Hub-Small.jpg" />
 
-  <!-- Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (geometric sans) -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -73,7 +72,6 @@
   <main class="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
     <!-- Editorial Header -->
     <header class="card-surface relative overflow-hidden rounded-3xl px-6 py-9 text-center sm:px-10 sm:py-11">
-      <!-- Subtle Geometric Star Linework -->
       <div class="mx-auto mb-5 flex items-center justify-center gap-3 text-[#D9B36C]" aria-hidden="true">
         <span class="h-px w-12 bg-[#D9B36C]/35"></span>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
@@ -83,14 +81,12 @@
         <span class="h-px w-12 bg-[#D9B36C]/35"></span>
       </div>
 
-      <!-- Refined Typographic Monogram Badge -->
       <div class="inline-flex items-center gap-3 rounded-full border border-[#D9B36C]/35 bg-[#0B1118]/70 px-4 py-1.5">
         <span class="font-editorial text-sm font-semibold tracking-[0.22em] text-[#D9B36C]">CTW</span>
         <span class="h-3.5 w-px bg-[#D9B36C]/35" aria-hidden="true"></span>
         <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F7F4EE]/85">Church of the Way</span>
       </div>
 
-      <!-- Transparent Logo Directly on Dark Header -->
       <div class="mx-auto mt-5 flex justify-center">
         <img
           src="./ctw-logo-small.png"
@@ -158,7 +154,6 @@
           </p>
         </div>
 
-        <!-- Clickable QR Display Card (slightly enlarged: sm:w-64) -->
         <a
           href="https://enroll.zellepay.com/qr-codes?data=eyJhY3Rpb24iOiJwYXltZW50IiwibmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwicXJDb2RlTmFtZSI6IkNIVVJDSCBPRiBUSEUgV0FZIC0gSFVCIiwidG9rZW4iOiJnaXZlQGN0d2Rmdy5vcmcifQ%3D%3D"
           target="_blank"
@@ -207,7 +202,6 @@
   </main>
 
   <script>
-    // Exact 17-item Order of Service with subtle category pills
     const SERVICE_ITEMS = [
       { title: "Introduction", category: "Welcome" },
       { title: "Welcome Message & Prayer", category: "Prayer" },
@@ -228,9 +222,6 @@
       { title: "Benediction", category: "Blessing" }
     ];
 
-    /**
-     * Renders the 17-item program list with accessible numbering and category pills.
-     */
     function renderServiceItems() {
       const container = document.getElementById("program-list");
       if (!container) return;
@@ -256,4 +247,89 @@
         left.appendChild(title);
 
         const pill = document.createElement("span");
-        pill.className = "w-fit shrink-0 rounded-
+        pill.className = "w-fit shrink-0 rounded-full border border-[#D9B36C]/25 bg-[#0B1118]/70 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D9B36C]/90";
+        pill.textContent = item.category;
+
+        row.appendChild(left);
+        row.appendChild(pill);
+        fragment.appendChild(row);
+      });
+
+      container.replaceChildren(fragment);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2200);
+    }
+
+    async function copyToClipboard(text, message) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(message);
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        const input = document.createElement("textarea");
+        input.value = text;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+        showToast(message);
+      } catch (_) {
+        showToast("Unable to copy");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderServiceItems();
+
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", () => {
+          copyToClipboard("give@ctwdfw.org", "Copied give@ctwdfw.org");
+        });
+      }
+
+      const shareBtn = document.getElementById("share-btn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const shareUrl = window.location.href && window.location.href.startsWith("http")
+            ? window.location.href
+            : "https://ctwdfw.org";
+          const sharePayload = {
+            title: "Church of the Way – Christmas Celebrations",
+            text: "Order of Service • Sunday, December 20, 2026 at 4:30 PM",
+            url: shareUrl
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(sharePayload);
+              return;
+            } catch (_) {}
+          }
+
+          copyToClipboard(shareUrl, "Bulletin link copied");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
